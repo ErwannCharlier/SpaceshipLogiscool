@@ -53,47 +53,21 @@ public class OrbVisualManager : MonoBehaviour
 
     private void HandleOrbsReceived(OrbInfo[] orbs)
     {
-        orbIdsToRemove.Clear();
-
-        foreach (string orbId in orbVisuals.Keys)
-        {
-            orbIdsToRemove.Add(orbId);
-        }
-
-        if (orbs != null)
-        {
-            for (int i = 0; i < orbs.Length; i++)
-            {
-                if (orbs[i] == null || string.IsNullOrEmpty(orbs[i].id))
-                {
-                    continue;
-                }
-
-                OrbVisual orbVisual = GetOrCreateOrbVisual(orbs[i].id);
-                orbVisual.ApplyOrb(orbs[i]);
-                orbIdsToRemove.Remove(orbs[i].id);
-            }
-        }
-
-        for (int i = 0; i < orbIdsToRemove.Count; i++)
-        {
-            RemoveOrb(orbIdsToRemove[i]);
-        }
+        // TODO Cours 4:
+        // 1. Fais la liste des anciens ids deja presents dans orbVisuals.
+        // 2. Parcours les orbes recus et ignore celles qui sont nulles ou sans id.
+        // 3. Cree ou recupere un OrbVisual, puis appelle ApplyOrb.
+        // 4. Supprime les anciens visuels qui ne sont plus dans la nouvelle liste.
     }
 
     private OrbVisual GetOrCreateOrbVisual(string orbId)
     {
-        if (orbVisuals.TryGetValue(orbId, out OrbVisual orbVisual) && orbVisual != null)
-        {
-            return orbVisual;
-        }
-
-        GameObject orbObject = new GameObject("Orb - " + orbId);
-        orbObject.transform.SetParent(orbsParent, false);
-
-        orbVisual = orbObject.AddComponent<OrbVisual>();
-        orbVisuals[orbId] = orbVisual;
-        return orbVisual;
+        // TODO Cours 4:
+        // 1. Regarde si l'orbe existe deja dans le dictionnaire.
+        // 2. Sinon cree un nouveau GameObject "Orb - id".
+        // 3. Ajoute OrbVisual sur ce nouvel objet.
+        // 4. Stocke le resultat dans orbVisuals puis retourne-le.
+        return null;
     }
 
     private void RemoveOrb(string orbId)

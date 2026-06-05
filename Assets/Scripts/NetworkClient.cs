@@ -158,14 +158,10 @@ public class NetworkClient : MonoBehaviour
 
     private void EnsureOrbVisualManager()
     {
-        OrbVisualManager orbVisualManager = GetComponent<OrbVisualManager>();
-
-        if (orbVisualManager == null)
-        {
-            orbVisualManager = gameObject.AddComponent<OrbVisualManager>();
-        }
-
-        orbVisualManager.networkClient = this;
+        // TODO Cours 4:
+        // 1. Cherche un OrbVisualManager sur cet objet.
+        // 2. S'il n'existe pas, ajoute-le avec AddComponent.
+        // 3. Donne-lui la reference du NetworkClient.
     }
 
     private async Task ConnectAsync()
@@ -335,11 +331,7 @@ public class NetworkClient : MonoBehaviour
 
                 case "world":
                     WorldMessage world = JsonUtility.FromJson<WorldMessage>(json);
-                    CurrentStation = world.station;
-                    CurrentOrbs = world.orbs ?? Array.Empty<OrbInfo>();
-                    WorldReceived?.Invoke(world.players);
-                    StationReceived?.Invoke(world.station);
-                    OrbsReceived?.Invoke(CurrentOrbs);
+                    HandleWorldMessage(world);
                     break;
 
                 case "shoot_event":
@@ -366,6 +358,15 @@ public class NetworkClient : MonoBehaviour
         {
             QueueStatus("Bad JSON message: " + exception.Message);
         }
+    }
+
+    private void HandleWorldMessage(WorldMessage world)
+    {
+        // TODO Cours 4:
+        // 1. Copie world.station dans CurrentStation.
+        // 2. Copie world.orbs dans CurrentOrbs, ou Array.Empty<OrbInfo>() si null.
+        // 3. Appelle WorldReceived avec world.players.
+        // 4. Appelle StationReceived puis OrbsReceived.
     }
 
     private void RunMainThreadActions()

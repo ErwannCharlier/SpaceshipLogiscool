@@ -16,20 +16,11 @@ public class OrbVisual : MonoBehaviour
 
     public void ApplyOrb(OrbInfo orbInfo)
     {
-        if (orbInfo == null)
-        {
-            return;
-        }
-
-        EnsureVisual();
-
-        orbId = orbInfo.id;
-        bonusType = orbInfo.bonusType;
-        animationOffset = Mathf.Abs((orbId ?? string.Empty).GetHashCode()) * 0.001f;
-
-        transform.position = new Vector3(orbInfo.x, orbInfo.y, orbInfo.z);
-        gameObject.name = "Orb - " + orbId;
-        UpdateOrbColor();
+        // TODO Cours 4:
+        // 1. Sauve l'id et le bonusType dans les variables de la classe.
+        // 2. Calcule animationOffset avec le hash du id.
+        // 3. Place l'orbe dans la scene avec x, y et z.
+        // 4. Renomme l'objet puis appelle UpdateOrbColor.
     }
 
     private void Update()
@@ -116,22 +107,10 @@ public class OrbVisual : MonoBehaviour
 
     private Color GetColorForBonus(string orbBonusType)
     {
-        switch (orbBonusType)
-        {
-            case "health":
-                return new Color(0.2f, 1f, 0.35f, 1f);
-
-            case "energy":
-                return new Color(0.2f, 0.75f, 1f, 1f);
-
-            case "speed":
-                return new Color(1f, 0.88f, 0.2f, 1f);
-
-            case "damage":
-                return new Color(1f, 0.3f, 0.2f, 1f);
-
-            default:
-                return Color.white;
-        }
+        // TODO Cours 4:
+        // 1. Fais un switch sur orbBonusType.
+        // 2. Retourne une couleur pour health, energy, speed et damage.
+        // 3. Garde Color.white par defaut si le type est inconnu.
+        return Color.white;
     }
 }
