@@ -151,8 +151,6 @@ Checkpoint :
 
 ## Exercice 1 - Preparer le gestionnaire d'orbes
 
-Temps conseille : **10 minutes**
-
 Fichier :
 
 ```text
@@ -194,7 +192,6 @@ je mets sa variable networkClient = this
 
 ## Exercice 2 - Lire le nouveau message world
 
-Temps conseille : **15 minutes**
 
 Fichier :
 
@@ -248,7 +245,6 @@ je previens les scripts qui ecoutent les orbes
 
 ## Exercice 3 - Creer ou retrouver une orbe
 
-Temps conseille : **20 minutes**
 
 Fichier :
 
@@ -303,8 +299,6 @@ sinon :
 ```
 
 ## Exercice 4 - Mettre a jour toute la liste des orbes
-
-Temps conseille : **25 minutes**
 
 Fichier :
 
@@ -370,8 +364,6 @@ pour chaque id restant :
 
 ## Exercice 5 - Appliquer les donnees sur une orbe
 
-Temps conseille : **10 minutes**
-
 Fichier :
 
 ```text
@@ -420,8 +412,6 @@ je mets a jour sa couleur
 
 ## Exercice 6 - Choisir la couleur selon le bonus
 
-Temps conseille : **10 minutes**
-
 Fichier :
 
 ```text
@@ -462,8 +452,6 @@ switch (orbBonusType)
 ```
 
 ## Partie observation - Le bonus vitesse
-
-Temps conseille : **10 minutes**
 
 Ici, tu ne codes pas une nouvelle fonction.
 
