@@ -18,6 +18,7 @@ public class NetworkClient : MonoBehaviour
     public bool IsConnected => socket != null && socket.State == WebSocketState.Open;
     public bool IsConnecting { get; private set; }
     public StationInfo CurrentStation { get; private set; }
+    public OrbInfo[] CurrentOrbs { get; private set; } = Array.Empty<OrbInfo>();
 
     public event Action Connected;
     public event Action Disconnected;
@@ -25,6 +26,7 @@ public class NetworkClient : MonoBehaviour
     public event Action<string> WelcomeReceived;
     public event Action<NetworkPlayerInfo[]> WorldReceived;
     public event Action<StationInfo> StationReceived;
+    public event Action<OrbInfo[]> OrbsReceived;
     public event Action<ShootEventMessage> ShootEventReceived;
     public event Action<string> PlayerDisconnected;
     public event Action<HitMessage> HitReceived;
@@ -38,6 +40,7 @@ public class NetworkClient : MonoBehaviour
     private void Awake()
     {
         EnsureStationVisualManager();
+        EnsureOrbVisualManager();
     }
 
     private void Start()
@@ -151,6 +154,18 @@ public class NetworkClient : MonoBehaviour
         }
 
         stationVisualManager.networkClient = this;
+    }
+
+    private void EnsureOrbVisualManager()
+    {
+        OrbVisualManager orbVisualManager = GetComponent<OrbVisualManager>();
+
+        if (orbVisualManager == null)
+        {
+            orbVisualManager = gameObject.AddComponent<OrbVisualManager>();
+        }
+
+        orbVisualManager.networkClient = this;
     }
 
     private async Task ConnectAsync()
@@ -321,8 +336,10 @@ public class NetworkClient : MonoBehaviour
                 case "world":
                     WorldMessage world = JsonUtility.FromJson<WorldMessage>(json);
                     CurrentStation = world.station;
+                    CurrentOrbs = world.orbs ?? Array.Empty<OrbInfo>();
                     WorldReceived?.Invoke(world.players);
                     StationReceived?.Invoke(world.station);
+                    OrbsReceived?.Invoke(CurrentOrbs);
                     break;
 
                 case "shoot_event":
@@ -385,9 +402,11 @@ public class NetworkClient : MonoBehaviour
             IsConnecting = false;
             LocalPlayerId = null;
             CurrentStation = null;
+            CurrentOrbs = Array.Empty<OrbInfo>();
             LastStatus = "Disconnected";
             StatusChanged?.Invoke(LastStatus);
             StationReceived?.Invoke(null);
+            OrbsReceived?.Invoke(CurrentOrbs);
             Disconnected?.Invoke();
         });
     }
@@ -453,6 +472,7 @@ public class WorldMessage
     public string type;
     public NetworkPlayerInfo[] players;
     public StationInfo station;
+    public OrbInfo[] orbs;
 }
 
 [Serializable]
@@ -472,6 +492,18 @@ public class NetworkPlayerInfo
     public int score;
     public bool isAlive;
     public float respawnSeconds;
+    public float speedMultiplier;
+    public int shotDamage;
+}
+
+[Serializable]
+public class OrbInfo
+{
+    public string id;
+    public string bonusType;
+    public float x;
+    public float y;
+    public float z;
 }
 
 [Serializable]

@@ -8,7 +8,7 @@ public class SpaceshipController : MonoBehaviour
     public float turnSpeed = 120f;
     public float verticalSpeed = 6f;
     public float minAltitude = 1f;
-    public float maxAltitude = 20f;
+    public float maxAltitude = 30f;
 
     [Header("Mouse Aim")]
     public bool useMouseAim = true;
@@ -51,6 +51,7 @@ public class SpaceshipController : MonoBehaviour
     private Renderer[] shipRenderers;
     private Transform shipModelRoot;
     private string currentShipVisualId;
+    private float currentSpeedMultiplier = 1f;
 
     private void Awake()
     {
@@ -145,6 +146,7 @@ public class SpaceshipController : MonoBehaviour
 
         bool wasAlive = isAlive;
         isAlive = playerInfo.isAlive;
+        currentSpeedMultiplier = Mathf.Max(1f, playerInfo.speedMultiplier);
 
         if (!string.IsNullOrWhiteSpace(playerInfo.shipId))
         {
@@ -258,6 +260,7 @@ public class SpaceshipController : MonoBehaviour
     {
         isAlive = true;
         hasLocalWorldState = false;
+        currentSpeedMultiplier = 1f;
         SetShipVisible(true);
         UnlockCursor();
     }
@@ -389,8 +392,11 @@ public class SpaceshipController : MonoBehaviour
             verticalInput -= 1f;
         }
 
-        Vector3 movement = transform.forward * forwardInput * moveSpeed;
-        movement += Vector3.up * verticalInput * verticalSpeed;
+        float boostedMoveSpeed = moveSpeed * currentSpeedMultiplier;
+        float boostedVerticalSpeed = verticalSpeed * currentSpeedMultiplier;
+
+        Vector3 movement = transform.forward * forwardInput * boostedMoveSpeed;
+        movement += Vector3.up * verticalInput * boostedVerticalSpeed;
 
         transform.position += movement * Time.deltaTime;
         ClampAltitude();

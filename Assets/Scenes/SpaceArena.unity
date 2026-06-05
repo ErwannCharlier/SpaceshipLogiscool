@@ -762,7 +762,7 @@ MonoBehaviour:
   turnSpeed: 120
   verticalSpeed: 6
   minAltitude: 1
-  maxAltitude: 20
+  maxAltitude: 30
   useMouseAim: 1
   lockCursorOnClick: 1
   mouseSensitivity: 3
@@ -775,6 +775,10 @@ MonoBehaviour:
   fireCooldown: 0.4
   shootPoint: {fileID: 1228974882}
   laserPrefab: {fileID: 0}
+  explosionPrefab: {fileID: 0}
+  shipModelLocalPosition: {x: 0, y: 0, z: 0}
+  shipModelLocalEulerAngles: {x: -90, y: 0, z: 0}
+  shipModelLocalScale: {x: 100, y: 100, z: 100}
   networkClient: {fileID: 2097458129}
   stateMessagesPerSecond: 30
 --- !u!4 &779109585
@@ -1358,7 +1362,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -989, y: 240}
+  m_AnchoredPosition: {x: -836, y: 240}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1429481457
@@ -1505,7 +1509,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -993, y: 304}
+  m_AnchoredPosition: {x: -840, y: 304}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1636052975
@@ -1730,7 +1734,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -979, y: 157}
+  m_AnchoredPosition: {x: -826, y: 157}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &1792386596 stripped
